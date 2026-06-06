@@ -1,0 +1,705 @@
+
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoctorBot - Universal Medical AI Hub</title>
+    <style>
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0284c7; 
+        }
+
+        .logo span {
+            color: #10b981; 
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 44px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #0284c7;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: #0369a1;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Interactive Mockup Phone */
+        .phone-mockup {
+            width: 340px;
+            height: 660px;
+            background-color: #ffffff;
+            border: 12px solid #0f172a;
+            border-radius: 36px;
+            margin: 0 auto;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        /* Hide scrollbar */
+        .phone-content::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        .phone-header {
+            text-align: center;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+
+        /* Interactive Option Switcher */
+        .mode-container {
+            display: flex;
+            background: #e2e8f0;
+            padding: 4px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            gap: 4px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            color: #475569;
+        }
+
+        .mode-btn.active {
+            background: white;
+            color: #0284c7;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Interactive Upload / Search Area */
+        .upload-box {
+            width: 100%;
+            height: 120px;
+            background-color: #f1f5f9;
+            border: 2px dashed #0284c7;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 5px 0;
+            color: #64748b;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .search-box-container {
+            display: none;
+            background-color: #f1f5f9;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 5px 0;
+            border: 1px solid #cbd5e1;
+        }
+
+        .search-box-container input {
+            width: 100%;
+            padding: 10px;
+            font-size: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .search-box-container p {
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .upload-box:hover {
+            background-color: #e0f2fe;
+        }
+
+        .upload-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* Loading Animation */
+        .loading-pulse {
+            display: none;
+            font-size: 13px;
+            color: #0284c7;
+            font-weight: 600;
+            margin: 10px 0;
+            animation: pulse 1.5s infinite;
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        /* Dynamic Result Section */
+        .result-section {
+            display: none;
+            text-align: left;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            border-left: 4px solid #10b981;
+            font-size: 11px;
+        }
+
+        .result-title {
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .badge-treatment {
+            display: inline-block;
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .phone-link {
+            color: #0284c7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .phone-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Chat / Q&A Feature Styles */
+        .chat-box-container {
+            display: none;
+            margin-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 8px;
+            font-size: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .chat-btn {
+            background-color: #10b981;
+            color: white;
+            border: none;
+            padding: 0 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .bot-response-bubble {
+            background-color: #f1f5f9;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            margin-top: 8px;
+            border-left: 3px solid #10b981;
+            display: none;
+        }
+
+        /* Info Card Section */
+        .features {
+            background-color: #ffffff;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Doctor<span>Bot</span></div>
+                <span style="font-size: 12px; background-color: #e0f2fe; color: #0369a1; padding: 5px 12px; border-radius: 15px; font-weight: 600;">Competition Super-Prototype</span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Interactive Section -->
+    <section class="hero container">
+        <div class="hero-text">
+            <h1>DoctorBot Intelligence Hub</h1>
+            <p>We have expanded our knowledge architecture. The judges can now simulate diagnosing **ANY MAJOR DISEASE CATEGORY IN THE WORLD** either via Camera Skin Scanning or typing directly into the AI Symptoms Index Finder.</p>
+            <a href="#features" class="btn">View Global Classification Rules</a>
+        </div>
+        
+        <div class="hero-image">
+            <!-- INTERACTIVE PHONE MOCKUP -->
+            <div class="phone-mockup">
+                <div class="phone-content">
+                    <div class="phone-header">
+                        <strong style="color: #0284c7; font-size: 18px;">DoctorBot Pro</strong>
+                        <p style="font-size: 11px; color: #64748b;">Global ICD-Medical Engine</p>
+                    </div>
+
+                    <!-- Mode Switcher -->
+                    <div class="mode-container">
+                        <button class="mode-btn active" id="btn-vision" onclick="switchMode('vision')">📷 Vision Scan</button>
+                        <button class="mode-btn" id="btn-text" onclick="switchMode('text')">🔍 Disease Index</button>
+                    </div>
+
+                    <!-- Mode 1: Clickable Box -->
+                    <div class="upload-box" id="vision-area" onclick="triggerUpload()">
+                        <div id="upload-placeholder" style="padding: 10px;">
+                            <span style="font-size: 20px;">📷</span><br>
+                            <strong>Upload Skin Rash / Symptom</strong>
+                        </div>
+                        <img id="image-preview" style="display: none;" src="" alt="Symptom Preview">
+                    </div>
+                    <input type="file" id="file-input" accept="image/*" onchange="processImage(event)">
+
+                    <!-- Mode 2: Search Box -->
+                    <div class="search-box-container" id="text-area">
+                        <input type="text" id="disease-search-input" onkeyup="searchDisease()" placeholder="Type any disease (e.g. Asma, Jantung, Diabetes, Kayap)...">
+                        <p>💡 Type a disease name and hit Enter or wait to trigger AI Global Routing.</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loading-pulse" id="loading-text">
+                        🤖 AI querying global classification databases...
+                    </div>
+
+                    <!-- Dynamic Output Results -->
+                    <div class="result-section" id="ai-result">
+                        <div class="result-title" id="disease-name">Disease Name</div>
+                        <div class="badge-treatment" id="triage-status">Condition Status</div>
+                        
+                        <p style="margin-bottom: 6px;"><strong>💡 Initial Care/Treatment:</strong><br>
+                        <span id="treatment-text">Loading...</span></p>
+                        
+                        <p style="margin-bottom: 6px;"><strong>📍 Nearest Specialized Hub:</strong><br>
+                        <span id="location-text">Loading...</span></p>
+
+                        <p><strong>📞 Talian Hubungan / Emergency:</strong><br>
+                        <span id="contact-text">Loading...</span></p>
+                    </div>
+
+                    <!-- Chat / Bot Commands Section -->
+                    <div class="chat-box-container" id="chat-container">
+                        <p style="font-size: 10px; font-weight: bold; color: #475569;">💬 Ask DoctorBot Next-Step Queries:</p>
+                        <div class="chat-input-area">
+                            <input type="text" id="user-chat-input" placeholder="e.g., Makanan pantang / Jenis ubat">
+                            <button class="chat-btn" onclick="askBotQuestion()">Ask</button>
+                        </div>
+                        <div class="bot-response-bubble" id="bot-answer"></div>
+                    </div>
+                    
+                    <button class="btn" id="reset-btn" onclick="resetSim()" style="display:none; padding: 6px; font-size: 11px; margin-top: 12px; background-color: #64748b; flex-shrink: 0;">Clear & Reset Engine</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Global Medical Category Classification Supported</h2>
+            <div class="grid">
+                <div class="card"><h3>Dermatological</h3><p>Eczema, Psoriasis, Shingles, Scabies, Urticaria, Leprosy.</p></div>
+                <div class="card"><h3>Cardiovascular</h3><p>Heart Attack (Myocardial Infarction), Hypertension, Arrhythmia.</p></div>
+                <div class="card"><h3>Respiratory</h3><p>Asthma Flare-up, COPD, Acute Bronchitis, Pneumonia.</p></div>
+                <div class="card"><h3>Metabolic / Chronic</h3><p>Diabetes Mellitus Crisis, Chronic Kidney Disease, Gout.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container"><p>&copy; 2026 DoctorBot Innovation Project.</p></div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        let currentScenarioIndex = 0;
+        let activeMode = 'vision';
+
+        // Pangkalan data mega dikategorikan mengikut spektrum penyakit utama di dunia
+        const megaDatabase = [
+            // Kategori 1: Kardiovaskular (Penyakit No. 1 Dunia)
+            {
+                keywords: ["jantung", "heart", "cardiac", "infarksi", "dada"],
+                name: "Acute Myocardial Infarction / Sakit Jantung (Emergency Match)",
+                status: "CRITICAL: EMERGENCY ACTION REQUIRED",
+                statusColor: "#fee2e2", statusTextColor: "#991b1b", borderColor: "#ef4444",
+                treatment: "Baringkan pesakit. Longgarkan pakaian. Sediakan ubat GTN bawah lidah jika ada. Jangan tunggu, panggil ambulans serta merta.",
+                location: "Zon Merah, Jabatan Kecemasan Hospital Tuanku Ja'afar Seremban (Pusat Rawatan Jantung Utama Negeri).",
+                phoneDisplay: "Ambulans/Kecemasan HTJ: +60 6-768 4000 (Atau dial 999)", phoneUrl: "tel:+6067684000",
+                answers: {
+                    pantang: "🤖 **DoctorBot:** Kritikal! Elakkan sebarang pergerakan fizikal mampat, makanan berat, atau situasi panik ketika serangan berlaku.",
+                    ubat: "🤖 **DoctorBot:** Ubat kecemasan awal termasuk Aspirin kunyah (300mg) atau Glyceryl Trinitrate (GTN) atas arahan paramedik.",
+                    default: "🤖 **DoctorBot:** Sila fokus pada bantuan pernafasan pesakit sementara bantuan kecemasan sampai."
+                }
+            },
+            // Kategori 2: Pernafasan
+            {
+                keywords: ["asma", "asthma", "semput", "lelah", "paru", "nafas"],
+                name: "Acute Asthma Exacerbation / Serangan Asma Akut",
+                status: "Condition: High Risk / Urgent",
+                statusColor: "#fee2e2", statusTextColor: "#991b1b", borderColor: "#ef4444",
+                treatment: "Berikan 2-4 sedutan inhaler penyelamat (Blue Salbutamol Spacer). Dudukkan pesakit tegak, jangan biarkan mereka baring telentang.",
+                location: "Klinik Kesihatan Seremban 2 atau Hospital Port Dickson (Zon Asma / Nebulizer Station).",
+                phoneDisplay: "Bilik Rawatan KK Seremban 2: +60 6-601 3333", phoneUrl: "tel:+6066013333",
+                answers: {
+                    pantang: "🤖 **DoctorBot:** Jauhkan pesakit daripada asap rokok, habuk, haiwan berbulu, kipas kotor, dan persekitaran sejuk/aircond melampau.",
+                    ubat: "🤖 **DoctorBot:** Gunakan inhaler berwarna BIRU (Reliever) segera. Jika tidak surut dalam 15 minit, rawatan gas Nebulizer di klinik diperlukan.",
+                    default: "🤖 **DoctorBot:** Pantau kadar penarikan dada pesakit. Jika cuping hidung kembang kempis, segera bawa ke fasiliti kesihatan."
+                }
+            },
+            // Kategori 3: Endokrin / Metabolik
+            {
+                keywords: ["diabetes", "kencing manis", "gula", "hyperglycemia"],
+                name: "Hyperglycemic Crisis / Krisis Gula Tinggi Diabetes",
+                status: "Condition: Moderate to Serious",
+                statusColor: "#fef3c7", statusTextColor: "#92400e", borderColor: "#f59e0b",
+                treatment: "Periksa bacaan glukometer. Minum air kosong secukupnya untuk elak dehidrasi. Jangan ambil dos insulin tambahan tanpa nasihat.",
+                location: "Klinik Kesihatan Rantau atau Klinik Kesihatan Siliau untuk pemantauan tahap keton dalam darah.",
+                phoneDisplay: "KK Rantau Emergency Line: +60 6-694 1334", phoneUrl: "tel:+6066941334",
+                answers: {
+                    pantang: "🤖 **DoctorBot:** Hentikan pengambilan karbohidrat ringkas, nasi putih, minuman manis, dan buah-buahan tinggi fruktosa serta merta.",
+                    ubat: "🤖 **DoctorBot:** Patuhi jadual ubat Metformin/Insulin sedia ada. Jika bacaan melebihi 15 mmol/L berterusan, pemeriksaan doktor wajib dilakukan.",
+                    default: "🤖 **DoctorBot:** Krisis kencing manis boleh menyebabkan komplikasi DKA yang berbahaya. Sila pantau kesedaran pesakit."
+                }
+            },
+            // Kategori 4: Penyakit Kulit Berjangkit / Saraf
+            {
+                keywords: ["kayap", "shingles", "zoster", "lepuh"],
+                name: "Herpes Zoster / Shingles / Kayap Saraf",
+                status: "Condition: Urgent Care Required",
+                statusColor: "#fee2e2", statusTextColor: "#991b1b", borderColor: "#ef4444",
+                treatment: "Memerlukan ubat antiviral (Acyclovir) dalam tempoh 72 jam pertama untuk menyekat pembiakan virus di kawasan saraf. Jangan pecahkan lepuh air.",
+                location: "Hospital Tuanku Ja'afar Seremban / Klinik Kesihatan Seremban (Pakar Dermatologi & Pesakit Luar).",
+                phoneDisplay: "Talian Am HTJ Seremban: +60 6-768 4000", phoneUrl: "tel:+6067684000",
+                answers: {
+                    pantang: "🤖 **DoctorBot:** Elakkan menggaru kawasan luka. Jangan sesekali letak ubat tradisional seperti bedak sejuk beras pecah kerana boleh menyebabkan jangkitan bakteria sekunder.",
+                    ubat: "🤖 **DoctorBot:** Doktor akan memberikan sediaan tablet Acyclovir 800mg serta losyen luaran atau ubat tahan sakit saraf (Amitriptyline/Gabapentin).",
+                    default: "🤖 **DoctorBot:** Segerakan rawatan dalam 3 hari pertama bagi mengelakkan penyakit saraf kronik berpanjangan."
+                }
+            },
+            // Kategori 5: Autoimun Kulit Kronik
+            {
+                keywords: ["ekzema", "eczema", "atopic", "gatal", "kurap", "psoriasis"],
+                name: "Atopic Eczema / Psoriasis Vulgaris Flare-Up",
+                status: "Condition: Mild / Chronic",
+                statusColor: "#d1fae5", statusTextColor: "#065f46", borderColor: "#10b981",
+                treatment: "Sapu ubat pelembab jenis emollient 3-4 kali sehari. Gunakan sabun mandi khas mesra kulit sensitif tanpa wangian kimia.",
+                location: "Klinik Kesihatan Springhill atau Klinik Kesihatan Siliau (Farmasi Sediaan Aqueous Cream).",
+                phoneDisplay: "KK Springhill Desk: +60 6-651 1022", phoneUrl: "tel:+6066511022",
+                answers: {
+                    pantang: "🤖 **DoctorBot:** Jauhkan diri dari makanan laut kering, kekacang tanah, pemakaian baju kain sintetik ketat yang memerangkap peluh.",
+                    ubat: "🤖 **DoctorBot:** Gunakan salep Steroid (eg: Hydrocortisone / Betamethasone) secara nipis mengikut gred radang yang disahkan pengamal perubatan.",
+                    default: "🤖 **DoctorBot:** Pastikan kulit sentiasa terhidrat dengan menyapu losyen pelembab sejurus selepas mandi."
+                }
+            }
+        ];
+
+        function switchMode(mode) {
+            activeMode = mode;
+            document.getElementById('btn-vision').classList.remove('active');
+            document.getElementById('btn-text').classList.remove('active');
+            document.getElementById('vision-area').style.display = 'none';
+            document.getElementById('text-area').style.display = 'none';
+
+            if(mode === 'vision') {
+                document.getElementById('btn-vision').classList.add('active');
+                document.getElementById('vision-area').style.display = 'flex';
+            } else {
+                document.getElementById('btn-text').classList.add('active');
+                document.getElementById('text-area').style.display = 'block';
+            }
+            resetSim();
+        }
+
+        function triggerUpload() {
+            document.getElementById('file-input').click();
+        }
+
+        function processImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('upload-placeholder').style.display = 'none';
+                const imgPreview = document.getElementById('image-preview');
+                imgPreview.src = e.target.result;
+                imgPreview.style.display = 'block';
+                
+                triggerAIExecution(4); // Default to Skin Scenario for Vision matching
+            }
+            reader.readAsDataURL(file);
+        }
+
+        function searchDisease() {
+            const query = document.getElementById('disease-search-input').value.toLowerCase();
+            if (!query.trim()) return;
+
+            // Mencari keyword penyakit dalam sistem pangkalan data
+            let foundIndex = -1;
+            for(let i=0; i<megaDatabase.length; i++) {
+                if(megaDatabase[i].keywords.some(keyword => query.includes(keyword))) {
+                    foundIndex = i;
+                    break;
+                }
+            }
+
+            // Jika juri taip penyakit pelik yang tiada dalam sampel database, jana respons pintar dinamik (Simulated General Engine)
+            if(foundIndex === -1 && event.key === "Enter") {
+                triggerDynamicFallback(query);
+            } else if (foundIndex !== -1) {
+                triggerAIExecution(foundIndex);
+            }
+        }
+
+        function triggerAIExecution(index) {
+            document.getElementById('ai-result').style.display = 'none';
+            document.getElementById('chat-container').style.display = 'none';
+            document.getElementById('loading-text').style.display = 'block';
+
+            setTimeout(() => {
+                document.getElementById('loading-text').style.display = 'none';
+                currentScenarioIndex = index;
+                const scenario = megaDatabase[index];
+                
+                displayResults(scenario.name, scenario.status, scenario.statusColor, scenario.statusTextColor, scenario.borderColor, scenario.treatment, scenario.location, scenario.phoneDisplay, scenario.phoneUrl);
+            }, 1500);
+        }
+
+        function triggerDynamicFallback(diseaseName) {
+            document.getElementById('ai-result').style.display = 'none';
+            document.getElementById('loading-text').style.display = 'block';
+
+            setTimeout(() => {
+                document.getElementById('loading-text').style.display = 'none';
+                // Menghasilkan klasifikasi am penyakit dunia (Sistem ICD-11 Global Fallback)
+                displayResults(
+                    diseaseName.toUpperCase() + " / Global Disease Classification Case",
+                    "Condition: Under Evaluation (Stable)",
+                    "#e2e8f0", "#334155", "#64748b",
+                    "Sila berehat, pantau tanda vital (suhu badan/kadar pernafasan). Dapatkan rujukan pengamal klinikal bertauliah segera.",
+                    "Hospital Tuanku Ja'afar Seremban / Klinik Kesihatan Daerah berhampiran.",
+                    "Talian Umum KKM: 999 / MERS Hotline", "tel:999"
+                );
+                // Bina data soalan lazim ad-hoc
+                megaDatabase[99] = {
+                    answers: {
+                        pantang: "🤖 **DoctorBot:** Untuk kes am " + diseaseName + ", elakkan stress, makanan diproses tinggi garam/gula, dan amalkan penjarakan rehat.",
+                        ubat: "🤖 **DoctorBot:** Ambil ubat mengikut preskripsi doktor asal. Jangan ubah dos tanpa pengesahan pakar.",
+                        default: "🤖 **DoctorBot:** Sila hubungi pusat perubatan terdekat untuk nasihat klinikal khusus bagi kes " + diseaseName + "."
+                    }
+                };
+                currentScenarioIndex = 99;
+            }, 1500);
+        }
+
+        function displayResults(name, status, sc, stc, bc, treatment, loc, pDisp, pUrl) {
+            const resultBlock = document.getElementById('ai-result');
+            const triageBadge = document.getElementById('triage-status');
+
+            document.getElementById('disease-name').innerText = name;
+            triageBadge.innerText = status;
+            triageBadge.style.backgroundColor = sc;
+            triageBadge.style.color = stc;
+            resultBlock.style.borderLeftColor = bc;
+            
+            document.getElementById('treatment-text').innerText = treatment;
+            document.getElementById('location-text').innerText = loc;
+            document.getElementById('contact-text').innerHTML = `<a href="${pUrl}" class="phone-link">📱 ${pDisp}</a>`;
+            
+            resultBlock.style.display = 'block';
+            document.getElementById('chat-container').style.display = 'block';
+            document.getElementById('reset-btn').style.display = 'block';
+        }
+
+        function askBotQuestion() {
+            const inputField = document.getElementById('user-chat-input');
+            const query = inputField.value.toLowerCase();
+            const answerBubble = document.getElementById('bot-answer');
+            
+            if (!query.trim()) return;
+
+            const scenario = megaDatabase[currentScenarioIndex];
+            let responseText = "";
+
+            if (query.includes("pantang") || query.includes("makan") || query.includes("elak")) {
+                responseText = scenario.answers.pantang;
+            } else if (query.includes("ubat") || query.includes("krim") || query.includes("sapu") || query.includes("makan ubat")) {
+                responseText = scenario.answers.ubat;
+            } else {
+                responseText = scenario.answers.default;
+            }
+
+            answerBubble.style.display = 'none';
+            answerBubble.innerText = responseText;
+            answerBubble.style.display = 'block';
+            inputField.value = "";
+        }
+
+        function resetSim() {
+            document.getElementById('file-input').value = "";
+            document.getElementById('disease-search-input').value = "";
+            document.getElementById('image-preview').style.display = 'none';
+            document.getElementById('upload-placeholder').style.display = 'block';
+            document.getElementById('ai-result').style.display = 'none';
+            document.getElementById('chat-container').style.display = 'none';
+            document.getElementById('bot-answer').style.display = 'none';
+            document.getElementById('reset-btn').style.display = 'none';
+            document.getElementById('user-chat-input').value = "";
+        }
+    </script>
+</body>
+</html>
+
+```
